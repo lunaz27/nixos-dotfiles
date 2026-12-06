@@ -19,7 +19,7 @@ return {
       verilog = { "verible" },
       yaml = { "prettier" },
 
-      ["*"] = { "codespell" },
+      -- ["*"] = { "codespell" },
       ["_"] = { "trim_whitespace" },
     })
 
