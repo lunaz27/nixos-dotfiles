@@ -160,7 +160,7 @@ in
 
           for dir in world backups; do
             if [ -d "${srcDir}/$dir" ] ; then
-              rsync -az --delete --partial -e "$ssh_cmd" "${srcDir}/$dir/" "${destDir}/$dir/"
+              rsync -az --delete --partial --mkpath -e "$ssh_cmd" "${srcDir}/$dir/" "${destDir}/$dir/"
             fi
           done
         '';

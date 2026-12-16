@@ -26,7 +26,9 @@ in
         "networkmanager"
       ];
       hashedPasswordFile = config.sops.secrets."normal-user".path;
-      openssh.authorizedKeys.keyFiles = map (host: ../../../public/ssh-keys/id_${host}.pub) hostList;
+      openssh.authorizedKeys.keyFiles =
+        (map (host: ../../../public/ssh-keys/id_${host}.pub) hostList)
+        ++ [ ../../../public/ssh-keys/mc_backup.pub ];
     };
   };
 }
