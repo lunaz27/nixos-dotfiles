@@ -115,9 +115,26 @@ in
       '';
     };
 
+    sops.secrets."minecraft-server-laptop" = {
+      owner = "root";
+      group = "root";
+      mode = "0400";
+      sopsFile = ../../../secrets/system-level/ssh-keys.yaml;
+    };
+
     systemd = {
       services."minecraft-server" = {
         serviceConfig = {
+          SystemCallFilter = [
+            "@system-service"
+            "perf_event_open"
+          ];
+          SystemCallErrorNumber = "EPERM";
+          RestrictAddressFamilies = [
+            "AF_UNIX"
+            "AF_INET"
+            "AF_INET6"
+          ];
           ExecStopPost = "${pkgs.systemd}/bin/systemctl --no-block start minecraft-backup.service";
         };
       };
@@ -137,9 +154,13 @@ in
         script = /* bash */ ''
           set -euo pipefail
 
+          ssh_cmd="ssh -i ${
+            config.sops.secrets."minecraft-server-laptop".path
+          } -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+
           for dir in world backups; do
             if [ -d "${srcDir}/$dir" ] ; then
-              rsync -az --delete --partial "${srcDir}/$dir/" "${destDir}/$dir/"
+              rsync -az --delete --partial -e "$ssh_cmd" "${srcDir}/$dir/" "${destDir}/$dir/"
             fi
           done
         '';
