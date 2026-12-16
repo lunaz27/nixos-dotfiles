@@ -115,7 +115,7 @@ in
       '';
     };
 
-    sops.secrets."minecraft-server-laptop" = {
+    sops.secrets."minecraft-backup-laptop" = {
       owner = "root";
       group = "root";
       mode = "0400";
@@ -155,7 +155,7 @@ in
           set -euo pipefail
 
           ssh_cmd="ssh -i ${
-            config.sops.secrets."minecraft-server-laptop".path
+            config.sops.secrets."minecraft-backup-laptop".path
           } -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
 
           for dir in world backups; do
