@@ -48,7 +48,7 @@ let
 
     GTNH = {
       package = gtnhWrappedBin;
-      jvmOpts = "";
+      jvmOpts = ""; # Edit directly in sever dir
       dataDir = "/var/lib/minecraft/GTNH";
 
       serverProperties = {
@@ -64,19 +64,12 @@ let
       };
     };
   };
-  activeConfig = serverConfigs.${cfg.instanceName};
 
-  # backupSrc = "${toString config.services.minecraft-server.dataDir}/";
-  #
-  # ipDest = "${userName}@" + hosts."desktop".ip + ":";
-  # backupDest =
-  #   if !hmCfg.desktop.user-dirs.enable then
-  #     ipDest + toString hmCfg.xdg.userDirs.publicShare + "/"
-  #   else
-  #     "${ipDest}/home/${userName}/Public/";
+  activeConfig = serverConfigs.${cfg.instanceName};
+  srcDir = config.services.minecraft-server.dataDir;
+  destDir = "${userName}@${hosts.desktop.ip}:~${userName}/Public/${lib.toLower cfg.instanceName}";
 
   cfg = config.modules.core.services.minecraft-server;
-  # hmCfg = config.home-manager.users.${userName}.modules.user;
 in
 {
   options = {
@@ -122,29 +115,35 @@ in
       '';
     };
 
-    # TODO: Complete this automatic backup service
-    # systemd = {
-    #   services."minecraft-backup" = {
-    #     description = "Backup Minecraft Server Data";
-    #     serviceConfig = {
-    #       Type = "oneshot";
-    #       User = "root";
-    #       ExecStart = /* sh */ ''
-    #         ${pkgs.rsync}/bin/rsync -az --delete --partial ${backupSrc} ${backupDest}
-    #       '';
-    #       RemainAfterExit = true;
-    #     };
-    #   };
-    #
-    #   timers."minecraft-backup" = {
-    #     wantedBy = [ "timers.target" ];
-    #     timerConfig = {
-    #       Persistent = true;
-    #       # Verify by: $ systemd-analyze calendar --iterations 5 "*-*-* 00/1:00:00"
-    #       OnCalendar = "*-*-* 00/1:00:00";
-    #       Unit = "minecraft-server";
-    #     };
-    #   };
-    # };
+    systemd = {
+      services."minecraft-server" = {
+        serviceConfig = {
+          ExecStopPost = "${pkgs.systemd}/bin/systemctl --no-block start minecraft-backup.service";
+        };
+      };
+
+      services."minecraft-backup" = {
+        description = "Backup Minecraft Server Data";
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        path = with pkgs; [
+          openssh
+          rsync
+        ];
+        serviceConfig = {
+          Type = "oneshot";
+          User = "root";
+        };
+        script = /* bash */ ''
+          set -euo pipefail
+
+          for dir in world backups; do
+            if [ -d "${srcDir}/$dir" ] ; then
+              rsync -az --delete --partial "${srcDir}/$dir/" "${destDir}/$dir/"
+            fi
+          done
+        '';
+      };
+    };
   };
 }
