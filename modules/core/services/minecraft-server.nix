@@ -135,7 +135,7 @@ in
             "AF_INET"
             "AF_INET6"
           ];
-          ExecStopPost = "${pkgs.systemd}/bin/systemctl --no-block start minecraft-backup.service";
+          ExecStopPost = lib.mkForce "+${pkgs.systemd}/bin/systemctl --no-block start minecraft-backup.service";
         };
       };
 
