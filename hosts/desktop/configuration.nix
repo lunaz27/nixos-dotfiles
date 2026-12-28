@@ -165,7 +165,7 @@
         platform = "desktop";
       };
 
-      remote-play.enable = false;
+      remote-play.enable = true;
 
       server.enable = false;
 
