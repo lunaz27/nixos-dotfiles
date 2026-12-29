@@ -8,6 +8,7 @@
   userEmail,
   userName,
   nixpkgs-stable,
+  freesmlauncher,
   ...
 }:
 
@@ -26,6 +27,7 @@
         userEmail
         userName
         nixpkgs-stable
+        freesmlauncher
         ;
     };
     backupFileExtension = "bak";

@@ -114,7 +114,7 @@
         };
         network = {
           enable = true;
-          isRouterDnsBroken = false;
+          isRouterDnsBroken = true; # NOTE: Remember to switch back!
         };
         niri-autologin.enable = true;
         openssh.enable = true;
