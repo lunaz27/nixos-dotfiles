@@ -4,6 +4,7 @@
   modules.user = {
     apps = {
       anki.enable = true;
+      freesmlauncher.enable = false;
       libre-office.enable = false;
       librewolf.enable = false;
       only-office.enable = true;

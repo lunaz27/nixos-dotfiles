@@ -47,7 +47,6 @@
 
     core = {
       display = {
-        elyprismlauncher.enable = false;
         fonts.enable = true;
         gnome.enable = false;
         kde-plasma.enable = false;

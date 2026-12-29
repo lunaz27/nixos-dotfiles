@@ -3,11 +3,13 @@
   config,
   pkgs,
   userName,
+  freesmlauncher,
   ...
 }:
 
 let
   cfg = config.modules.core.services.sunshine;
+  freesm = freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher;
 in
 {
   options = {
@@ -44,8 +46,9 @@ in
           }
 
           {
-            name = "Monifactory";
-            cmd = "${pkgs.elyprismlauncher}/bin/elyprismlauncher --launch Monifactory";
+            name = "FreesmLauncher";
+            cmd = "${freesm}/bin/freesmlauncher";
+            # cmd = "${pkgs.freesmlauncher}/bin/freesmlauncher --launch Monifactory";
             image-path = "/home/${userName}/.local/share/ElyPrismLauncher/instances/Monifactory/icon.png";
           }
         ];

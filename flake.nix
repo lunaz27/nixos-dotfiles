@@ -40,6 +40,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    freesmlauncher = {
+      url = "github:FreesmTeam/FreesmLauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     noctalia = {
@@ -60,6 +65,7 @@
     {
       nixpkgs,
       nixpkgs-stable,
+      freesmlauncher,
       ...
     }@inputs:
 
@@ -118,6 +124,7 @@
               hostList
               userName
               userEmail
+              freesmlauncher
               ;
 
             inherit (hostConfig) stateVersion;

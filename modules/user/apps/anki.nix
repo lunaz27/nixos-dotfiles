@@ -1,7 +1,7 @@
 {
   lib,
   config,
-  pkgs,
+  pkgs-stable,
   userEmail,
   ...
 }:
@@ -18,8 +18,8 @@
 
     programs.anki = {
       enable = true;
-      package = pkgs.anki;
-      addons = with pkgs.ankiAddons; [
+      package = pkgs-stable.anki;
+      addons = with pkgs-stable.ankiAddons; [
         anki-connect
         review-heatmap
         ajt-card-management

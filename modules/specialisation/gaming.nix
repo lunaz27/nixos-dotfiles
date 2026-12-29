@@ -2,6 +2,7 @@
   lib,
   config,
   hostList,
+  userName,
   ...
 }:
 
@@ -31,8 +32,6 @@ in
 
         modules.core = {
           display = {
-            elyprismlauncher.enable = mkForce true;
-
             # steam = {
             #   enable = mkForce true;
             #   features = {
@@ -44,6 +43,10 @@ in
           };
 
           services.tailscale.enable = mkForce true;
+        };
+
+        home-manager.users.${userName}.modules.user = {
+          apps.freesmlauncher.enable = mkForce true;
         };
       }
 

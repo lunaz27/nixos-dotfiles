@@ -8,6 +8,7 @@
   userEmail,
   userName,
   pkgs-stable,
+  freesmlauncher,
   ...
 }:
 
@@ -26,6 +27,7 @@
         userEmail
         userName
         pkgs-stable
+        freesmlauncher
         ;
     };
     backupFileExtension = "bak";

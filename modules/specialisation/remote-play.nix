@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  userName,
   ...
 }:
 
@@ -23,7 +24,6 @@ in
 
       modules.core = {
         display = {
-          elyprismlauncher.enable = mkForce true;
           ly.enable = mkForce false;
           # steam = {
           #   enable = mkForce true;
@@ -49,6 +49,10 @@ in
 
           kernel-zen.enable = mkForce false;
         };
+      };
+
+      home-manager.users.${userName}.modules.user = {
+        apps.freesmlauncher.enable = mkForce true;
       };
     };
   };
