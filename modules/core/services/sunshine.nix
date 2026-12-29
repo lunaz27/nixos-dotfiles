@@ -1,15 +1,12 @@
 {
   lib,
   config,
-  pkgs,
   userName,
-  freesmlauncher,
   ...
 }:
 
 let
   cfg = config.modules.core.services.sunshine;
-  freesm = freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher;
 in
 {
   options = {
@@ -45,12 +42,13 @@ in
             image-path = ../../../public/images/logos/nixos-flake.png;
           }
 
-          {
-            name = "FreesmLauncher";
-            cmd = "${freesm}/bin/freesmlauncher";
-            # cmd = "${pkgs.freesmlauncher}/bin/freesmlauncher --launch Monifactory";
-            image-path = "/home/${userName}/.local/share/ElyPrismLauncher/instances/Monifactory/icon.png";
-          }
+          # TODO:
+          # {
+          #   name = "FreesmLauncher";
+          #   cmd = "${freesm}/bin/freesmlauncher";
+          #   # cmd = "${pkgs.freesmlauncher}/bin/freesmlauncher --launch Monifactory";
+          #   image-path = "/home/${userName}/.local/share/ElyPrismLauncher/instances/Monifactory/icon.png";
+          # }
         ];
       };
     };
